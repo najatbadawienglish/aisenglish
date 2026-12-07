@@ -31,6 +31,7 @@ h2{font-size:clamp(26px,3.6vw,46px);margin:0 0 .5em}
 .round{font-size:clamp(18px,2vw,26px);font-weight:bold;letter-spacing:.02em;color:var(--teal);margin-bottom:.6em}
 .bar{position:fixed;bottom:10px;right:14px;font-size:14px;color:#4d6166;display:flex;gap:10px;align-items:center}
 .bar label{cursor:pointer;text-decoration:underline}
+#chk{padding:2vh 5vw}#chk h2{font-size:clamp(22px,3vw,36px);margin:0 0 .2em}#chk .big{font-size:clamp(24px,3.6vw,46px);margin:.3em 0}#chk .steps{margin:.3em 0}#chk .ans{font-size:clamp(20px,2.6vw,32px);margin:.3em 0 .5em;padding:.4em 1em}#chk .round{margin-bottom:.2em}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -46,6 +47,7 @@ h2{font-size:clamp(26px,3.6vw,46px);margin:0 0 .5em}
 </div>
 <p class="big" style="font-size:clamp(22px,3vw,38px);margin-top:1em"><b>Today's Kagan structures:</b> Mix-Pair-Share · AllWrite RoundRobin</p>
 <button class="btn" data-go="mix">Start Mix-Pair-Share ▶</button>
+<button class="btn alt" data-go="chk">Answer check (AllWrite RoundRobin)</button>
 </section>
 
 <section class="slide mix" id="mix">
@@ -74,6 +76,28 @@ h2{font-size:clamp(26px,3.6vw,46px);margin:0 0 .5em}
 <p class="big">Go back to your <b>team seats</b>.</p>
 <h2 style="color:var(--teal)">Next: AllWrite RoundRobin</h2>
 <p class="big" style="font-size:clamp(22px,3vw,36px)">Leader speaks → team checks → <b>everyone writes</b></p>
+<button class="btn" data-go="chk">Check answers ▶</button>
+<button class="btn alt" data-go="s0">Back to start</button>
+</section>
+
+<section class="slide" id="chk">
+<div class="round" id="cRound"></div>
+<h2 id="cLead" style="color:var(--teal)"></h2>
+<p class="big" id="cText"></p>
+<p class="steps" id="cAsk">Team ___, Student ___: read your team's answer first.</p>
+<div class="ans" id="cAns" style="text-align:left"></div>
+<div>
+<button class="btn alt" id="cPrev">◀ Back</button>
+<button class="btn" id="cShow">Show answer</button>
+<button class="btn" id="cNext">Next sentence ▶</button>
+</div>
+<p class="steps">Correct: put a ✓ · Wrong: fix it in a different colour pen</p>
+</section>
+
+<section class="slide" id="chkEnd">
+<h1>Great teamwork! 🌟</h1>
+<p class="big">Count your ✓ marks.<br>Which sentence was the <b>trickiest</b> for your team? Why?</p>
+<button class="btn alt" data-go="chk">◀ Back to the answers</button>
 <button class="btn alt" data-go="s0">Back to start</button>
 </section>
 
@@ -121,13 +145,37 @@ function stopAndAsk(){stopMusic();const x=Q[i];$('qRound').textContent='Round '+
  let n=5;$('timer').textContent='Think… '+n;clearInterval(tick);tick=setInterval(()=>{n--;if(n>0)$('timer').textContent='Think… '+n;else{clearInterval(tick);$('timer').textContent='Share! Partner A first';}},1000);}
 function next(){clearInterval(tick);i++;if(i<Q.length)startMix();else{show('end');}}
 
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.go==='mix'){i=0;startMix();}else{stopMusic();show(b.dataset.go);}}));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.go==='mix'){i=0;startMix();}else if(b.dataset.go==='chk'){stopMusic();showC();}else{stopMusic();show(b.dataset.go);}}));
+
+// ---- answer check for AllWrite RoundRobin
+const C=[
+ ['Student 1','My brother <b>plays</b> football every Friday.','Verb: <b>plays</b><br>Helping verb: none · Main verb: plays<br><b>Action</b>'],
+ ['Student 2','The cake <b>tastes</b> delicious.','Verb: <b>tastes</b><br>Helping verb: none · Main verb: tastes<br><b>Linking</b> (cake = delicious)'],
+ ['Student 3','We <b>are visiting</b> our grandparents this weekend.','Verb phrase: <b>are visiting</b><br>Helping verb: are · Main verb: visiting<br><b>Action</b>'],
+ ['Student 4','She <b>has</b> not <b>finished</b> her science project.','Verb phrase: <b>has finished</b> (<i>not</i> is NOT part of it)<br>Helping verb: has · Main verb: finished<br><b>Action</b>'],
+ ['Student 1','The students <b>seemed</b> nervous before the test.','Verb: <b>seemed</b><br>Helping verb: none · Main verb: seemed<br><b>Linking</b> (students = nervous)'],
+ ['Student 2','<b>Did</b> you <b>remember</b> your homework?','Verb phrase: <b>Did remember</b> (split by the question)<br>Helping verb: did · Main verb: remember<br><b>Action</b>'],
+ ['Student 3','The team <b>should have practiced</b> more.','Verb phrase: <b>should have practiced</b><br>Helping verbs: should, have · Main verb: practiced<br><b>Action</b>'],
+ ['Student 4','My father <b>became</b> a doctor in 2005.','Verb: <b>became</b><br>Helping verb: none · Main verb: became<br><b>Linking</b> (father = doctor)'],
+ ['Fast teams','The children <b>will be playing</b> in the park tomorrow.','Verb phrase: <b>will be playing</b><br>Helping verbs: will, be · Main verb: playing<br><b>Action</b>'],
+ ['Fast teams','Sara <b>looked</b> at the sky. It <b>looked</b> cloudy.','1st <b>looked</b> = <b>Action</b> (she did it)<br>2nd <b>looked</b> = <b>Linking</b> (it = cloudy)']
+];
+let c=0;
+function showC(){const x=C[c];$('cRound').textContent='Sentence '+(c+1)+' of '+C.length;$('cLead').textContent='Leader: '+x[0];
+ $('cText').innerHTML=(c+1)+'. '+x[1].replace(/<\/?b>/g,'');$('cAns').innerHTML=x[2];$('cAns').classList.remove('on');$('cShow').textContent='Show answer';show('chk');}
+function revealC(){const on=$('cAns').classList.toggle('on');$('cText').innerHTML=(c+1)+'. '+(on?C[c][1]:C[c][1].replace(/<\/?b>/g,''));$('cShow').textContent=on?'Hide answer':'Show answer';}
+$('cShow').addEventListener('click',revealC);
+$('cNext').addEventListener('click',()=>{if(c<C.length-1){c++;showC();}else show('chkEnd');});
+$('cPrev').addEventListener('click',()=>{if(c>0){c--;showC();}});
 $('stopBtn').addEventListener('click',stopAndAsk);
 $('ansBtn').addEventListener('click',()=>$('ansBox').classList.toggle('on'));
 $('nextBtn').addEventListener('click',next);
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
  const on=document.querySelector('.slide.on').id;
- if(e.code==='Space'){e.preventDefault();if(on==='mix')stopAndAsk();else if(on==='q')next();else if(on==='s0'){i=0;startMix();}}
+ if(e.code==='Space'){e.preventDefault();if(on==='mix')stopAndAsk();else if(on==='q')next();else if(on==='s0'){i=0;startMix();}else if(on==='chk')$('cNext').click();}
+ if(e.key==='a'&&on==='chk')revealC();
+ if(e.key==='ArrowRight'&&on==='chk')$('cNext').click();
+ if(e.key==='ArrowLeft'&&on==='chk')$('cPrev').click();
  if(e.key==='a'&&on==='q')$('ansBox').classList.toggle('on');});
 }
 </script>
