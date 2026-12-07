@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mix-Pair-Share: Verbs</title>
+<style>
+:root{--teal:#0f5e66;--ink:#14262a;--yel:#ffe58a;--bg:#f4fafa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+.slide{display:none;min-height:100vh;padding:4vh 6vw;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.slide.on{display:flex}
+h1{font-size:clamp(34px,5.5vw,72px);margin:0 0 .4em;color:var(--teal)}
+h2{font-size:clamp(26px,3.6vw,46px);margin:0 0 .5em}
+.big{font-size:clamp(28px,4.4vw,58px);line-height:1.35;max-width:1300px}
+.big b{background:var(--yel);padding:0 .2em;border-radius:6px}
+.obj{text-align:left;font-size:clamp(22px,3vw,40px);line-height:1.6}
+.btn{font-size:clamp(20px,2.4vw,30px);padding:.6em 1.4em;border:0;border-radius:14px;background:var(--teal);color:#fff;cursor:pointer;margin:.4em;font-weight:bold}
+.btn.alt{background:#fff;color:var(--teal);border:3px solid var(--teal)}
+.btn:focus-visible{outline:4px solid var(--yel);outline-offset:3px}
+.mix{background:var(--teal);color:#fff}
+.mix h1{color:#fff;font-size:clamp(60px,11vw,160px)}
+.notes{display:flex;gap:3vw;font-size:clamp(50px,8vw,110px);margin:.2em 0 .5em}
+.notes span{animation:bob 1s ease-in-out infinite}
+.notes span:nth-child(2){animation-delay:.25s}.notes span:nth-child(3){animation-delay:.5s}
+@keyframes bob{50%{transform:translateY(-22px)}}
+.steps{font-size:clamp(18px,2vw,26px);color:#4d6166;margin-top:1em}
+.timer{font-size:clamp(40px,6vw,80px);font-weight:bold;color:var(--teal);min-height:1.2em}
+.ans{display:none;margin-top:.8em;font-size:clamp(24px,3.2vw,42px);background:#fff;border:3px solid var(--teal);border-radius:16px;padding:.5em 1em;max-width:1200px}
+.ans.on{display:block}
+.round{font-size:clamp(18px,2vw,26px);font-weight:bold;letter-spacing:.02em;color:var(--teal);margin-bottom:.6em}
+.bar{position:fixed;bottom:10px;right:14px;font-size:14px;color:#4d6166;display:flex;gap:10px;align-items:center}
+.bar label{cursor:pointer;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<section class="slide on" id="s0">
+<h1>Lesson 8.1: Using Verbs</h1>
+<div class="obj">
+<b>Objectives:</b><br>
+1. Identify action and linking verbs.<br>
+2. Find helping verbs and main verbs.<br>
+3. Explain answers to a partner.
+</div>
+<p class="big" style="font-size:clamp(22px,3vw,38px);margin-top:1em"><b>Today's Kagan structures:</b> Mix-Pair-Share · AllWrite RoundRobin</p>
+<button class="btn" data-go="mix">Start Mix-Pair-Share ▶</button>
+</section>
+
+<section class="slide mix" id="mix">
+<div class="round" id="mixRound" style="color:#ffe58a"></div>
+<h1>MIX!</h1>
+<div class="notes"><span>♪</span><span>♫</span><span>♪</span></div>
+<p class="big" style="color:#fff">Walk around the room… When the music stops, high-five the nearest student!</p>
+<button class="btn alt" id="stopBtn">⏹ Stop the music</button>
+</section>
+
+<section class="slide" id="q">
+<div class="round" id="qRound"></div>
+<h2>🙌 High-five your partner!</h2>
+<p class="big" id="qText"></p>
+<div class="timer" id="timer"></div>
+<div class="ans" id="ansBox"></div>
+<div>
+<button class="btn alt" id="ansBtn">Show answer</button>
+<button class="btn" id="nextBtn">Next round ▶</button>
+</div>
+<p class="steps">Think 5 seconds → Partner A answers → Partner B answers → Thank your partner</p>
+</section>
+
+<section class="slide" id="end">
+<h1>Well done! 👏</h1>
+<p class="big">Go back to your <b>team seats</b>.</p>
+<h2 style="color:var(--teal)">Next: AllWrite RoundRobin</h2>
+<p class="big" style="font-size:clamp(22px,3vw,36px)">Leader speaks → team checks → <b>everyone writes</b></p>
+<button class="btn alt" data-go="s0">Back to start</button>
+</section>
+
+<div class="bar">
+<span id="musicName">Music: built-in tune</span>
+<label for="file">Use my own music file</label>
+<input type="file" id="file" accept="audio/*" hidden>
+</div>
+
+<script>
+{
+const Q=[
+ {q:'<b>The soup smells delicious.</b><br><b>The cat smells the soup.</b><br>Which one is action and which is linking? Why?',
+  a:'1st = <b>linking</b> (soup = delicious). 2nd = <b>action</b> (the cat does it).'},
+ {q:'They <b>have been studying</b> all night.<br>Name the helping verbs and the main verb.',
+  a:'Helping verbs: <b>have, been</b> · Main verb: <b>studying</b>'},
+ {q:'He <b>did not finish</b> his homework.<br>Is <i>not</i> part of the verb phrase?',
+  a:'<b>No.</b> The verb phrase is <b>did finish</b>.'},
+ {q:'Tell your partner a sentence with a <b>linking verb</b>:<br>seem · become · feel · taste · look',
+  a:'Example: <i>The students <b>seem</b> happy today.</i>'}
+];
+let i=0,tick=null;
+const $=id=>document.getElementById(id);
+const show=id=>{document.querySelectorAll('.slide').forEach(s=>s.classList.toggle('on',s.id===id));};
+
+// ---- music: built-in tune (Web Audio) or the teacher's own file
+let ctx=null,timerId=null,nextT=0,step=0,own=null;
+const chords=[[60,64,67],[57,60,64],[53,57,60],[55,59,62]];
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function note(m,t,d,type,vol){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=hz(m);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+d+.05);}
+function sched(){const beat=60/112/2;while(nextT<ctx.currentTime+.2){const c=chords[Math.floor(step/8)%4],k=step%8;
+ const pat=[0,1,2,1,0,1,2,1];note(c[pat[k]]+12,nextT,beat*1.6,'triangle',.12);
+ if(k%4===0)note(c[0]-12,nextT,beat*3.5,'sine',.25);
+ if(k%2===1)note(c[2]+12,nextT,.05,'square',.015);
+ nextT+=beat;step++;}}
+function playMusic(){
+ if(own){own.currentTime=own.currentTime||0;own.play().catch(()=>{});return;}
+ try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();nextT=ctx.currentTime+.05;step=0;clearInterval(timerId);timerId=setInterval(sched,50);}catch(e){}
+}
+function stopMusic(){clearInterval(timerId);timerId=null;if(own)own.pause();}
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;own=new Audio(URL.createObjectURL(f));own.loop=true;$('musicName').textContent='Music: '+f.name;});
+
+function startMix(){$('mixRound').textContent='Round '+(i+1)+' of '+Q.length;show('mix');playMusic();}
+function stopAndAsk(){stopMusic();const x=Q[i];$('qRound').textContent='Round '+(i+1)+' of '+Q.length;$('qText').innerHTML=x.q;$('ansBox').innerHTML=x.a;$('ansBox').classList.remove('on');show('q');
+ let n=5;$('timer').textContent='Think… '+n;clearInterval(tick);tick=setInterval(()=>{n--;if(n>0)$('timer').textContent='Think… '+n;else{clearInterval(tick);$('timer').textContent='Share! Partner A first';}},1000);}
+function next(){clearInterval(tick);i++;if(i<Q.length)startMix();else{show('end');}}
+
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.go==='mix'){i=0;startMix();}else{stopMusic();show(b.dataset.go);}}));
+$('stopBtn').addEventListener('click',stopAndAsk);
+$('ansBtn').addEventListener('click',()=>$('ansBox').classList.toggle('on'));
+$('nextBtn').addEventListener('click',next);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+ const on=document.querySelector('.slide.on').id;
+ if(e.code==='Space'){e.preventDefault();if(on==='mix')stopAndAsk();else if(on==='q')next();else if(on==='s0'){i=0;startMix();}}
+ if(e.key==='a'&&on==='q')$('ansBox').classList.toggle('on');});
+}
+</script>
+</body>
+</html>
